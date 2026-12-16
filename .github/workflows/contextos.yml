@@ -1,0 +1,23 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Contexto
+
+run-name: Estoy aprendiendo Contextos!
+
+on: [push]
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "hola-mundo"
+  check-main:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout del repositorio
+        uses: actions/checkout@v3
+
+      - name: Manda el Print en pantalla
+        run: echo "Desplegando en la rama $GITHUB_REF"
