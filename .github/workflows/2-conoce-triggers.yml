@@ -58,7 +58,7 @@ jobs:
 
       # Verify the learner added the file contents
       - name: Verificar contenido del nuevo workflow
-        run: ./.github/script/check-file.sh
+        run: bash ./.github/script/check-file.sh
         env:
           FILE: ".github/workflows/triggers.yml"
           SEARCH: "name:"
