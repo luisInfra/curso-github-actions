@@ -10,14 +10,14 @@ on: [push]
 jobs:
   # This workflow contains a single job called "hola-mundo"
   check-main:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/aprendiendo-github-actions' }}
     runs-on: ubuntu-latest
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - name: Checkout del repositorio
-        uses: actions/checkout@v3
+      #- name: Checkout del repositorio
+      #  uses: actions/checkout@v3
 
       - name: Manda el Print en pantalla
-        run: echo "Desplegando en la rama $GITHUB_REF"
+        run: echo "Desplegando en la rama $GITHUB_REF en el repositorio ${{ github.repository }}"
